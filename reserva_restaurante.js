@@ -12,6 +12,14 @@ function verificarDisponibilidad(mesasSolicitadas) {
   });
 }
 
+function confirmarReserva(nombreCliente, mesasSolicitadas) {
+  return new Promise((resolve) => {
+    setTimeout(() => {
+      resolve(`Reserva confirmada para ${nombreCliente} con ${mesasSolicitadas} mesas.`);
+    }, 1000);
+  });
+}
+
 function enviarConfirmacionReserva(nombreCliente) {
   return new Promise((resolve, reject) => {
     setTimeout(() => {
@@ -30,21 +38,26 @@ async function hacerReserva(nombreCliente, mesasSolicitadas) {
   try {
     console.log(`\n--- Iniciando proceso de reserva para ${nombreCliente} ---`);
     console.log(`Verificando disponibilidad para ${mesasSolicitadas} mesas...`);
-    
+
     const mensajeDisponibilidad = await verificarDisponibilidad(mesasSolicitadas);
     console.log(mensajeDisponibilidad);
-    
+
+    const mensajeConfirmacion = await confirmarReserva(
+      nombreCliente,
+      mesasSolicitadas
+    );
+    console.log(mensajeConfirmacion);
+
     console.log("Enviando correo de confirmación...");
     const mensajeCorreo = await enviarConfirmacionReserva(nombreCliente);
     console.log(mensajeCorreo);
-    
+
     console.log(`Reserva finalizada con exito para ${nombreCliente}.`);
-    
   } catch (error) {
-    console.log("Detalle del problema:", error); 
+    console.log("Detalle del problema:", error);
   }
 }
 
-hacerReserva("Juan Perez", 3); 
-hacerReserva("Ana Gomez", 7); 
+hacerReserva("Juan Perez", 3);
+hacerReserva("Ana Gomez", 7);
 hacerReserva("Carlos Lopez", 5);
